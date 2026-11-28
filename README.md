@@ -4,28 +4,23 @@ An end-to-end enterprise **Leave Management & HR Capacity Analytics Portal** bui
 
 ---
 
-## Dashboard & Application Previews
+## Dashboard Report Preview
 
-### Power BI Executive HR Analytics Dashboard
-![HR Leave Analytics Dashboard](Screenshots/dashboard-overview.png)
-
-### Power Apps Leave Management & Power Automate Workflow
-| Power Apps Portal | Power Automate Two-Step & AI Flow |
-| :---: | :---: |
-| ![Power Apps Request Screen](Screenshots/powerapps-request.png) | ![Power Automate Flow](Screenshots/powerautomate-flow.png) |
+* **View Full Power BI Dashboard Report (PDF):** [Leave Management Power BI Report.pdf](PowerBI/Leave%20Management%20power%20BI%20report.pdf)
+* **Download Interactive Power BI File (`.pbix`):** [Leave Management Power BI Report.pbix](PowerBI/Leave%20Management%20power%20BI%20report.pbix)
 
 ---
 
 ## End-to-End Video Walkthroughs
 
-### 1. Power Apps Leave Submission, Balance Tracking & Calendar View
-https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Demo/01-powerapps-submission.mp4
+### Part 1: Two-Step Approval Workflow & AI Builder Leave Classification
+https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%201%20power%20approval%20and%20ai%20builder.mp4
 
-### 2. AI Builder Leave Classification & Two-Step Approval Workflow
-https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Demo/02-ai-builder-two-step-approval.mp4
+### Part 2: Power Apps Leave Submission & End-to-End App Test
+https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%202%20power%20app%20test.mp4
 
-### 3. Power BI Executive HR Dashboard & Row-Level Security (RLS)
-https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Demo/03-powerbi-hr-dashboard.mp4
+### Part 3: Automated Outlook Calendar Sync & Team Calendar View
+https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%203%20calendar.mp4
 
 ---
 
@@ -59,20 +54,22 @@ https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Demo/03-p
 
 ```text
 Leave-Management-HR-Analytics/
-├── Demo/
-│   ├── 01-powerapps-submission.mp4          # Canvas App submission & balance walkthrough
-│   ├── 02-ai-builder-two-step-approval.mp4  # AI Builder tagging & two-step approval flow
-│   └── 03-powerbi-hr-dashboard.mp4          # Power BI visuals, slicers & RLS walkthrough
 ├── PowerBI/
-│   ├── Leave_Analytics_Dashboard.pbix       # Interactive Power BI report
-│   ├── Leave_Analytics_PowerBI_Data.xlsx    # Sample HR leave dataset
-│   └── Vibrant_Dark_HR_Theme.json           # Custom dark-mode theme file
-├── PowerPlatform/
-│   └── leave_management_1_0_0_1.zip         # Unmanaged Power Platform solution package
-├── Screenshots/
-│   ├── dashboard-overview.png               # Power BI dashboard preview
-│   ├── powerapps-request.png                # Power Apps UI preview
-│   └── powerautomate-flow.png               # Power Automate flow preview
+│   ├── Leave Management power BI report.pbix    # Interactive Power BI report
+│   ├── Leave Management power BI report.pdf     # Exported PDF preview of the dashboard
+│   ├── Leave_Analytics_PowerBI_Data.xlsx        # Sample HR leave dataset
+│   └── Vibrant_Dark_HR_Theme.json.txt           # Custom dark-mode theme JSON
+├── Screen recording/
+│   ├── part 1 power approval and ai builder.mp4 # Two-step approval & AI Builder demo
+│   ├── part 2 power app test.mp4                # Power Apps submission & live test demo
+│   └── part 3 calendar.mp4                      # Outlook & team calendar sync demo
+├── Solution/
+│   ├── CanvasApps/                              # Extracted Power Apps Canvas package
+│   ├── Formulas/                                # Power Fx & Dataverse formulas
+│   ├── Workflows/                               # Power Automate cloud flow definitions
+│   ├── [Content_Types].xml                      # Solution manifest metadata
+│   ├── customizations.xml                       # Dataverse schema & app customizations
+│   └── solution.xml                             # Unmanaged solution definition
 └── README.md
 ```
 How to Clone, Open & Run Everything
@@ -83,54 +80,44 @@ Bash
 git clone [https://github.com/annampaul27/Leave-Management-HR-Analytics.git](https://github.com/annampaul27/Leave-Management-HR-Analytics.git)
 cd Leave-Management-HR-Analytics
 Step 2: Open the Power BI Dashboard (PowerBI/)
+Quick Browser Preview: Click PowerBI/Leave Management power BI report.pdf directly in GitHub to view all dashboard pages without installing Power BI.
+
+Interactive Desktop Report:
+
 Install Microsoft Power BI Desktop (free on Windows).
 
-Navigate to the PowerBI/ folder and double-click Leave_Analytics_Dashboard.pbix.
+Open PowerBI/Leave Management power BI report.pbix.
 
 If prompted to update the data source path:
 
 Go to Home → Transform data → Data source settings.
 
-Select Leave_Analytics_PowerBI_Data.xlsx → click Change Source → browse to PowerBI/Leave_Analytics_PowerBI_Data.xlsx on your machine → click OK and Close & Apply.
+Select Leave_Analytics_PowerBI_Data.xlsx → click Change Source → browse to PowerBI/Leave_Analytics_PowerBI_Data.xlsx → click OK and Close & Apply.
 
-(Optional) To test Row-Level Security (RLS):
+(Optional) To test Row-Level Security (RLS), go to Modeling → View as, select the employee role, and enter a sample email address.
 
-Go to Modeling → View as → select the employee role and enter a sample email address to verify dynamic filtering.
-
-Step 3: Import the Power Platform Solution (PowerPlatform/)
+Step 3: Import the Power Platform Solution (Solution/)
 Prerequisites: A Microsoft 365 Developer or Power Apps environment with Dataverse and AI Builder credits enabled.
+
+Compress the contents of the Solution/ folder into a .zip file (select all files and subfolders inside Solution/, right-click → Compress to ZIP file).
 
 Sign in to make.powerapps.com and select your target environment in the top-right corner.
 
-On the left navigation menu, click Solutions → Import solution.
+On the left menu, click Solutions → Import solution, browse to your .zip file, and click Next.
 
-Click Browse, select PowerPlatform/leave_management_1_0_0_1.zip, and click Next.
+Configure connections for Microsoft Dataverse, Approvals, Office 365 Outlook, and AI Builder, then click Import.
 
-Configure or create connections for Microsoft Dataverse, Approvals, Office 365 Outlook, and AI Builder, then click Import.
+Once imported:
 
-Once imported, open the solution:
+Add a sample row for your email in the LeaveBalance table (Entitled = 20, Used = 0, Remaining = 20).
 
-Seed Sample Balance: Open the LeaveBalance table and add a test row for your user email (Entitled = 20, Used = 0, Remaining = 20).
+Open Cloud flows, verify Classify the Leave Reason is linked, and ensure the flow is Turned on.
 
-Verify AI Prompt & Flow: Open Cloud flows, verify the Classify the Leave Reason AI Builder prompt is linked, and ensure the flow status is Turned on.
+Open the Leave Management Canvas App and press F5 to run a test submission.
 
-Launch the App: Open the Leave Management Canvas App and click Play (F5) to submit a test leave request.
+Step 4: Watch the Screen Recordings (Screen recording/)
+Play all three videos directly inside this README using the embedded players above, or open the .mp4 files inside the Screen recording/ folder.
 
-Step 4: Watch the Demo Videos (Demo/)
-Watch all three walkthroughs directly in your browser using the embedded players at the top of this README, or open the .mp4 files locally inside the Demo/ folder using any media player.
-
-Author & GitHub Deployment Reference
-GitHub Repository: github.com/annampaul27/Leave-Management-HR-Analytics
-
-Publishing Commands Used:
-
-Bash
-git init
-git add .
-git commit -m "Add Power Platform solution, Power BI dashboard, and demo recordings"
-git branch -M main
-git remote add origin [https://github.com/annampaul27/Leave-Management-HR-Analytics.git](https://github.com/annampaul27/Leave-Management-HR-Analytics.git)
-git push -u origin main
 Tech Stack
 Frontend: Power Apps (Canvas App)
 
