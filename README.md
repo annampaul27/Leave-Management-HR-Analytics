@@ -13,11 +13,11 @@ An end-to-end enterprise **Leave Management & HR Capacity Analytics Portal** bui
 
 ## End-to-End Video Walkthroughs
 
-### Part 1: Two-Step Approval Workflow & AI Builder Leave Classification
-https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%201%20power%20approval%20and%20ai%20builder.mp4
-
-### Part 2: Power Apps Leave Submission & End-to-End App Test
+### Part 1: Power Apps Leave Submission & End-to-End App Test
 https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%202%20power%20app%20test.mp4
+
+### Part 2: Two-Step Approval Workflow & AI Builder Leave Classification
+https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%201%20power%20approval%20and%20ai%20builder.mp4
 
 ### Part 3: Automated Outlook Calendar Sync & Team Calendar View
 https://github.com/annampaul27/Leave-Management-HR-Analytics/blob/main/Screen%20recording/part%203%20calendar.mp4
