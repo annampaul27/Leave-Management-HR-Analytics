@@ -1,0 +1,49 @@
+{
+  "name": "Vibrant Dark HR Analytics",
+  "dataColors": [
+    "#FF6B57",
+    "#10B981",
+    "#FBBF24",
+    "#38BDF8",
+    "#A855F7",
+    "#F472B6",
+    "#34D399",
+    "#FB923C"
+  ],
+  "background": "#121417",
+  "foreground": "#F9FAFB",
+  "tableAccent": "#38BDF8",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#1A1D24" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#2A2F3A" } }, "radius": 14 }],
+        "title": [{
+          "show": true,
+          "fontColor": { "solid": { "color": "#F9FAFB" } },
+          "fontSize": 13,
+          "fontFamily": "Segoe UI Semibold"
+        }],
+        "categoryAxis": [{
+          "labelColor": { "solid": { "color": "#9CA3AF" } },
+          "gridlineColor": { "solid": { "color": "#262B36" } }
+        }],
+        "valueAxis": [{
+          "labelColor": { "solid": { "color": "#9CA3AF" } },
+          "gridlineColor": { "solid": { "color": "#262B36" } }
+        }],
+        "legend": [{
+          "labelColor": { "solid": { "color": "#E5E7EB" } }
+        }],
+        "labels": [{
+          "color": { "solid": { "color": "#F9FAFB" } }
+        }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#121417" } }, "transparency": 0 }]
+      }
+    }
+  }
+}
