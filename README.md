@@ -72,57 +72,51 @@ Leave-Management-HR-Analytics/
 │   └── solution.xml                             # Unmanaged solution definition
 └── README.md
 ```
-How to Clone, Open & Run Everything
-Step 1: Clone or Download This Repository
-Run the following command in your terminal (or click Code → Download ZIP at the top of this GitHub page):
+## How to Clone, Open & Run Everything
 
-Bash
+<br>
+
+### Step 1: Clone or Download This Repository
+
+Click **Code → Download ZIP** at the top of this GitHub page and extract the folder to your computer (or clone via Git CLI):
+
+```bash
 git clone [https://github.com/annampaul27/Leave-Management-HR-Analytics.git](https://github.com/annampaul27/Leave-Management-HR-Analytics.git)
 cd Leave-Management-HR-Analytics
-Step 2: Open the Power BI Dashboard (PowerBI/)
-Quick Browser Preview: Click PowerBI/Leave Management power BI report.pdf directly in GitHub to view all dashboard pages without installing Power BI.
+```
+### Step 2: Open the Power BI Dashboard (`PowerBI/`)
+* **Quick Browser Preview:**
+  * Click **[PowerBI/Leave Management power BI report.pdf](PowerBI/Leave%20Management%20power%20BI%20report.pdf)** directly in GitHub to view all dashboard pages without installing Power BI.
+* **Interactive Desktop Report:**
+  1. Install **Microsoft Power BI Desktop** (free on Windows).
+  2. Open **`PowerBI/Leave Management power BI report.pbix`**.
+  3. If prompted to update the data source path:
+     * Go to **Home → Transform data → Data source settings**.
+     * Select **`Leave_Analytics_PowerBI_Data.xlsx`** → click **Change Source** → browse to `PowerBI/Leave_Analytics_PowerBI_Data.xlsx` → click **OK** and **Close & Apply**.
+  4. *(Optional)* To test **Row-Level Security (RLS)**, go to **Modeling → View as**, select the employee role, and enter a sample email address.
 
-Interactive Desktop Report:
+<br>
 
-Install Microsoft Power BI Desktop (free on Windows).
+### Step 3: Import the Power Platform Solution (`Solution/`)
+* **Prerequisites:** A Microsoft 365 Developer or Power Apps environment with **Dataverse** and **AI Builder** credits enabled.
+  1. Compress the contents of the **`Solution/`** folder into a `.zip` file (select all files and subfolders inside `Solution/`, right-click → **Compress to ZIP file**).
+  2. Sign in to **[make.powerapps.com](https://make.powerapps.com)** and select your target environment in the top-right corner.
+  3. On the left menu, click **Solutions → Import solution**, browse to your `.zip` file, and click **Next**.
+  4. Configure connections for **Microsoft Dataverse**, **Approvals**, **Office 365 Outlook**, and **AI Builder**, then click **Import**.
+  5. Once imported:
+     * Add a sample row for your email in the **`LeaveBalance`** table (`Entitled = 20`, `Used = 0`, `Remaining = 20`).
+     * Open **Cloud flows**, verify **`Classify the Leave Reason`** is linked, and ensure the flow is **Turned on**.
+     * Open the **Leave Management Canvas App** and press **`F5`** to run a test submission.
 
-Open PowerBI/Leave Management power BI report.pbix.
+<br>
 
-If prompted to update the data source path:
+### Step 4: Watch the Screen Recordings (`Screen recording/`)
+* Play all three videos directly inside this README using the embedded players above, or open the `.mp4` files inside the **`Screen recording/`** folder.
 
-Go to Home → Transform data → Data source settings.
+<br>
 
-Select Leave_Analytics_PowerBI_Data.xlsx → click Change Source → browse to PowerBI/Leave_Analytics_PowerBI_Data.xlsx → click OK and Close & Apply.
-
-(Optional) To test Row-Level Security (RLS), go to Modeling → View as, select the employee role, and enter a sample email address.
-
-Step 3: Import the Power Platform Solution (Solution/)
-Prerequisites: A Microsoft 365 Developer or Power Apps environment with Dataverse and AI Builder credits enabled.
-
-Compress the contents of the Solution/ folder into a .zip file (select all files and subfolders inside Solution/, right-click → Compress to ZIP file).
-
-Sign in to make.powerapps.com and select your target environment in the top-right corner.
-
-On the left menu, click Solutions → Import solution, browse to your .zip file, and click Next.
-
-Configure connections for Microsoft Dataverse, Approvals, Office 365 Outlook, and AI Builder, then click Import.
-
-Once imported:
-
-Add a sample row for your email in the LeaveBalance table (Entitled = 20, Used = 0, Remaining = 20).
-
-Open Cloud flows, verify Classify the Leave Reason is linked, and ensure the flow is Turned on.
-
-Open the Leave Management Canvas App and press F5 to run a test submission.
-
-Step 4: Watch the Screen Recordings (Screen recording/)
-Play all three videos directly inside this README using the embedded players above, or open the .mp4 files inside the Screen recording/ folder.
-
-Tech Stack
-Frontend: Power Apps (Canvas App)
-
-Database: Microsoft Dataverse
-
-Automation & AI: Power Automate, AI Builder (GPT Prompt), Office 365 Outlook Connector
-
-Business Intelligence: Power BI Desktop, DAX, Custom JSON Theming, Row-Level Security (RLS)
+### Tech Stack
+* **Frontend:** Power Apps (Canvas App)
+* **Database:** Microsoft Dataverse
+* **Automation & AI:** Power Automate, AI Builder (GPT Prompt), Office 365 Outlook Connector
+* **Business Intelligence:** Power BI Desktop, DAX, Custom JSON Theming, Row-Level Security (RLS)
